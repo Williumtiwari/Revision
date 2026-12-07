@@ -1,0 +1,2234 @@
+[
+{
+"id": 1,
+"area": "Python",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "What is the difference between a list and a tuple? When would you use each?",
+"a": "Mutability, hashability (tuples can be dict keys), small memory and speed gain, tuples for fixed records"
+},
+{
+"id": 2,
+"area": "Python",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Mutable vs immutable types. What happens when you pass a list to a function and modify it?",
+"a": "Names bind to objects; the caller sees the change; the mutable default argument bug (`def f(x=[])`)"
+},
+{
+"id": 3,
+"area": "Python",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "`is` vs `==`",
+"a": "Identity vs equality; small-int and string interning make `is` misleading"
+},
+{
+"id": 4,
+"area": "Python",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "How does a dict work under the hood? Average and worst case lookup?",
+"a": "Hash table, open addressing, O(1) average, O(n) on collisions, keys must be hashable, insertion order kept since 3.7"
+},
+{
+"id": 5,
+"area": "Python",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "List comprehension vs generator expression",
+"a": "Eager list vs lazy iterator; memory for large data; a generator can be consumed only once"
+},
+{
+"id": 6,
+"area": "Python",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "`*args` and `**kwargs`",
+"a": "Variable positional and keyword args; unpacking at call sites; keyword-only args after `*`"
+},
+{
+"id": 7,
+"area": "Python",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "Shallow vs deep copy",
+"a": "`copy.copy` vs `copy.deepcopy`; nested lists share inner objects in a shallow copy"
+},
+{
+"id": 8,
+"area": "Python",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "What is a decorator? Write one that times a function.",
+"a": "Higher-order function returning a wrapper; `functools.wraps`; decorators with arguments add one more layer"
+},
+{
+"id": 9,
+"area": "Python",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Generators and `yield`. Why use them for a large file or API pagination?",
+"a": "Lazy evaluation, constant memory, state kept between calls, `yield from`, use in streaming LLM tokens"
+},
+{
+"id": 10,
+"area": "Python",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "What is a context manager? Write one with `contextlib`.",
+"a": "`__enter__` and `__exit__`, guaranteed cleanup, DB sessions and locks, `@contextmanager`"
+},
+{
+"id": 11,
+"area": "Python",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Explain the GIL. Threads vs processes vs asyncio: which for I/O-bound vs CPU-bound work?",
+"a": "One thread runs bytecode at a time; threads or asyncio for I/O; multiprocessing for CPU; free-threaded 3.13+ build exists as an option"
+},
+{
+"id": 12,
+"area": "Python",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "How does asyncio work? What is the event loop?",
+"a": "Single thread, cooperative scheduling, coroutines yield at `await`, `gather` for concurrency, one blocking call stalls everything"
+},
+{
+"id": 13,
+"area": "Python",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Dunder methods you have used",
+"a": "`__init__`, `__repr__`, `__eq__`, `__hash__`, `__len__`, `__iter__`, `__call__`; the Python data model"
+},
+{
+"id": 14,
+"area": "Python",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "`@staticmethod` vs `@classmethod` vs instance method",
+"a": "Receives nothing, `cls`, or `self`; classmethods as alternate constructors"
+},
+{
+"id": 15,
+"area": "Python",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Dataclasses vs Pydantic models",
+"a": "Dataclass = plain container; Pydantic = runtime validation and parsing, used by FastAPI and for LLM structured outputs"
+},
+{
+"id": 16,
+"area": "Python",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "How do you handle exceptions well in a service?",
+"a": "Catch specific exceptions, `finally`, custom exception classes, never a bare `except`, logging with context"
+},
+{
+"id": 17,
+"area": "Python",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "You call 500 APIs and the script is slow. Make it fast without hitting rate limits.",
+"a": "`asyncio.gather` with a `Semaphore`, `httpx.AsyncClient` connection reuse, retries with exponential backoff and jitter, batching"
+},
+{
+"id": 18,
+"area": "Python",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "What happens if you call a blocking function inside `async def` in FastAPI?",
+"a": "It blocks the event loop for every request; use `run_in_executor` or a plain `def` endpoint, which FastAPI runs in a threadpool"
+},
+{
+"id": 19,
+"area": "Python",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "How does Python manage memory?",
+"a": "Reference counting plus a cyclic garbage collector; `__slots__` to cut per-object memory; leaks from global caches"
+},
+{
+"id": 20,
+"area": "Python",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "What is the MRO? How does `super()` work with multiple inheritance?",
+"a": "C3 linearization, `Class.__mro__`, cooperative `super()` calls"
+},
+{
+"id": 21,
+"area": "Python",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Metaclasses or descriptors: what are they and where have you seen them?",
+"a": "`type` creates classes; descriptors power `property` and ORM fields like SQLAlchemy columns"
+},
+{
+"id": 22,
+"area": "Python",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Write an LRU cache from scratch",
+"a": "`OrderedDict` with `move_to_end`, or a hash map plus doubly linked list, O(1) get and put"
+},
+{
+"id": 23,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "`var` vs `let` vs `const`",
+"a": "Function vs block scope, hoisting, temporal dead zone, `const` stops reassignment but not mutation"
+},
+{
+"id": 24,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "`==` vs `===`",
+"a": "Type coercion; always use `===` except `x == null`"
+},
+{
+"id": 25,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "What are truthy and falsy values?",
+"a": "`0`, `\"\"`, `null`, `undefined`, `NaN`, `false`; the `??` vs `||` difference"
+},
+{
+"id": 26,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "What is a closure? Give a real use.",
+"a": "A function keeps access to its outer scope; private state, debounce, React hooks rely on it"
+},
+{
+"id": 27,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "Arrow functions vs regular functions",
+"a": "No own `this` or `arguments`, can't be constructors, lexical `this`"
+},
+{
+"id": 28,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Explain the event loop: call stack, microtasks, macrotasks. Predict the output of a `setTimeout` vs `Promise.then` snippet.",
+"a": "Sync code first, then all microtasks (promises), then one macrotask (timers); `queueMicrotask`"
+},
+{
+"id": 29,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "How does `this` get its value?",
+"a": "Call site: method, plain call, `new`, `call/apply/bind`, arrow inherits"
+},
+{
+"id": 30,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Prototypal inheritance and classes",
+"a": "`__proto__` chain, classes are sugar over prototypes"
+},
+{
+"id": 31,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Write `debounce` and `throttle`",
+"a": "Timer reset vs fixed interval; search input vs scroll handler"
+},
+{
+"id": 32,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "`Promise.all` vs `allSettled` vs `race` vs `any`",
+"a": "Fail-fast vs collect all; implement `Promise.all` by hand"
+},
+{
+"id": 33,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "TypeScript: `interface` vs `type`",
+"a": "Declaration merging, unions only in `type`, either works for object shapes"
+},
+{
+"id": 34,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "TypeScript generics: write a typed `fetchJson<T>`",
+"a": "Type parameters, constraints with `extends`, why runtime validation (zod) is still needed"
+},
+{
+"id": 35,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "`unknown` vs `any` vs `never`",
+"a": "`unknown` forces narrowing; `never` for exhaustive switch checks"
+},
+{
+"id": 36,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Utility and mapped types: implement `Partial`, `Pick`, `Readonly`",
+"a": "`keyof`, mapped types, conditional types, `infer`"
+},
+{
+"id": 37,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Discriminated unions: model API states (loading, success, error)",
+"a": "Shared literal `status` field, narrowing, exhaustive checks"
+},
+{
+"id": 38,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Memory leaks in a long-lived SPA: causes and how to find them",
+"a": "Listeners not removed, timers, closures over large data, detached DOM; Chrome heap snapshots"
+},
+{
+"id": 39,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Implement `deepClone` and `Function.prototype.bind`",
+"a": "Recursion, cycles via `WeakMap`, `structuredClone`; bind with partial args"
+},
+{
+"id": 40,
+"area": "JavaScript and TypeScript",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "ES modules vs CommonJS; how tree shaking works",
+"a": "Static imports allow dead-code elimination; `sideEffects` in package.json"
+},
+{
+"id": 41,
+"area": "SQL and databases",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "INNER vs LEFT vs FULL JOIN",
+"a": "Which rows survive; NULLs from the outer side; a LEFT JOIN plus `WHERE right.col = x` silently becomes inner"
+},
+{
+"id": 42,
+"area": "SQL and databases",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "WHERE vs HAVING",
+"a": "Row filter before grouping vs group filter after aggregation"
+},
+{
+"id": 43,
+"area": "SQL and databases",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "Primary key vs unique vs foreign key",
+"a": "Identity, uniqueness with NULLs allowed, referential integrity, ON DELETE options"
+},
+{
+"id": 44,
+"area": "SQL and databases",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "What is normalization? 1NF to 3NF",
+"a": "Remove repeating groups, partial and transitive dependencies; when to denormalize for reads"
+},
+{
+"id": 45,
+"area": "SQL and databases",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Find the 2nd highest salary per department",
+"a": "`DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC)`, ties"
+},
+{
+"id": 46,
+"area": "SQL and databases",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "ROW_NUMBER vs RANK vs DENSE_RANK",
+"a": "Tie handling with an example"
+},
+{
+"id": 47,
+"area": "SQL and databases",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "What is an index? When does it hurt?",
+"a": "B-tree, faster reads, slower writes, storage; low-selectivity columns; functions on columns skip the index"
+},
+{
+"id": 48,
+"area": "SQL and databases",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Composite index on (a, b): which queries use it?",
+"a": "Leftmost prefix rule; `WHERE b = ?` alone can't use it efficiently"
+},
+{
+"id": 49,
+"area": "SQL and databases",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "How do you read EXPLAIN ANALYZE?",
+"a": "Seq scan vs index scan, estimated vs actual rows, the costly node, `BUFFERS`"
+},
+{
+"id": 50,
+"area": "SQL and databases",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "ACID and isolation levels",
+"a": "Read committed (Postgres default), repeatable read, serializable; dirty reads, phantoms, lost updates"
+},
+{
+"id": 51,
+"area": "SQL and databases",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "CTEs vs subqueries; recursive CTEs",
+"a": "Readability, org-chart traversal"
+},
+{
+"id": 52,
+"area": "SQL and databases",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "When MongoDB over Postgres?",
+"a": "Flexible schema, embedding vs referencing, document size limit, transactions exist but cost more"
+},
+{
+"id": 53,
+"area": "SQL and databases",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Redis use cases and data structures",
+"a": "Cache, sessions, rate limiting (INCR + EXPIRE or sorted sets), queues, pub/sub, leaderboards"
+},
+{
+"id": 54,
+"area": "SQL and databases",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Two users book the last seat at once. Prevent double booking.",
+"a": "`SELECT ... FOR UPDATE`, optimistic locking with a version column, unique constraint as a backstop"
+},
+{
+"id": 55,
+"area": "SQL and databases",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Cache strategies: cache-aside, write-through, write-behind. How do you invalidate?",
+"a": "TTL, delete on write, stampede protection with locks or jittered TTL, stale-while-revalidate"
+},
+{
+"id": 56,
+"area": "SQL and databases",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "A query got 10x slower after data grew. Walk through debugging.",
+"a": "EXPLAIN, missing index, stale statistics (ANALYZE), bloat, N+1 from the ORM, pagination with OFFSET"
+},
+{
+"id": 57,
+"area": "SQL and databases",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "OFFSET vs keyset (cursor) pagination",
+"a": "OFFSET scans and discards rows; keyset `WHERE id > last_id` stays fast; you used server-side pagination at Verint"
+},
+{
+"id": 58,
+"area": "SQL and databases",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Replication and sharding in Postgres",
+"a": "Read replicas and replica lag, partitioning by range or hash, choosing a shard key, cross-shard queries"
+},
+{
+"id": 59,
+"area": "SQL and databases",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Connection pooling: why it matters with async FastAPI or Lambda",
+"a": "PgBouncer, pool size vs `max_connections`, connection storms"
+},
+{
+"id": 60,
+"area": "SQL and databases",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Design the schema for a multi-tenant SaaS app",
+"a": "Tenant id on every table, row-level security, or a schema per tenant; tradeoffs"
+},
+{
+"id": 61,
+"area": "Backend and APIs",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "What makes an API RESTful?",
+"a": "Resources as nouns, HTTP verbs, statelessness, status codes, representations"
+},
+{
+"id": 62,
+"area": "Backend and APIs",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "PUT vs PATCH vs POST; which are idempotent?",
+"a": "GET, PUT, DELETE idempotent; POST not; PATCH depends"
+},
+{
+"id": 63,
+"area": "Backend and APIs",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Common status codes: 200, 201, 204, 400, 401, 403, 404, 409, 422, 429, 500, 503",
+"a": "401 unauthenticated vs 403 forbidden; 422 for validation errors in FastAPI"
+},
+{
+"id": 64,
+"area": "Backend and APIs",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "What is middleware?",
+"a": "Code around every request: logging, auth, CORS, error handling; Express `next()`"
+},
+{
+"id": 65,
+"area": "Backend and APIs",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "Why FastAPI?",
+"a": "Type hints, Pydantic validation, auto OpenAPI docs, async support, speed"
+},
+{
+"id": 66,
+"area": "Backend and APIs",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Sessions vs JWT. Where do you store a JWT in the browser?",
+"a": "Stateful vs stateless, revocation problem, short access token plus refresh token, httpOnly cookie vs localStorage and XSS"
+},
+{
+"id": 67,
+"area": "Backend and APIs",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "OAuth 2.0 authorization code flow with PKCE",
+"a": "Redirect, code, token exchange, scopes; used by every CRM integration"
+},
+{
+"id": 68,
+"area": "Backend and APIs",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Design pagination, filtering and sorting for a list endpoint",
+"a": "Cursor vs offset, query params, stable sort, total counts are costly"
+},
+{
+"id": 69,
+"area": "Backend and APIs",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "FastAPI dependency injection: give a real use",
+"a": "DB session per request, current user, `yield` dependencies for cleanup"
+},
+{
+"id": 70,
+"area": "Backend and APIs",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "How do you version an API?",
+"a": "URL vs header, deprecation windows, additive changes don't need a new version"
+},
+{
+"id": 71,
+"area": "Backend and APIs",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Node.js event loop phases and why CPU work blocks it",
+"a": "Timers, poll, check; use worker threads or a separate service"
+},
+{
+"id": 72,
+"area": "Backend and APIs",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "How do you test an API?",
+"a": "Unit tests for logic, integration with a test DB, `TestClient` in FastAPI, contract tests, mocking external APIs"
+},
+{
+"id": 73,
+"area": "Backend and APIs",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Design a webhook receiver that never loses events and never double-processes",
+"a": "Verify signature, store raw event, return 2xx fast, queue processing, idempotency key, retries, DLQ (your Zorcha story)"
+},
+{
+"id": 74,
+"area": "Backend and APIs",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Implement rate limiting for a public API",
+"a": "Token bucket vs sliding window, Redis INCR with TTL or Lua script, per-key limits, 429 with `Retry-After`"
+},
+{
+"id": 75,
+"area": "Backend and APIs",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "What is an idempotency key and how do you implement it?",
+"a": "Client sends a unique key; server stores key plus response; returns stored response on retry; TTL on keys"
+},
+{
+"id": 76,
+"area": "Backend and APIs",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Background jobs: Celery vs FastAPI BackgroundTasks vs SQS",
+"a": "In-process vs durable queue; retries, visibility timeout, at-least-once delivery"
+},
+{
+"id": 77,
+"area": "Backend and APIs",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "How do you make a service handle 10x traffic?",
+"a": "Profile first, cache, async I/O, connection pooling, horizontal scale behind a load balancer, move slow work to queues"
+},
+{
+"id": 78,
+"area": "Backend and APIs",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Graceful shutdown and zero-downtime deploys",
+"a": "Drain connections, SIGTERM handling, readiness probes, backward-compatible DB migrations"
+},
+{
+"id": 79,
+"area": "Backend and APIs",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "REST vs GraphQL vs gRPC",
+"a": "Over-fetching, schema, N+1 with resolvers, binary protocol for internal services"
+},
+{
+"id": 80,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Props vs state",
+"a": "Read-only input vs owned data; lifting state up"
+},
+{
+"id": 81,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Why do lists need keys? What goes wrong with index keys?",
+"a": "Reconciliation identity; reordering bugs with inputs"
+},
+{
+"id": 82,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "Controlled vs uncontrolled inputs",
+"a": "React state vs DOM ref; forms libraries"
+},
+{
+"id": 83,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "useEffect: dependency array, cleanup, when it runs",
+"a": "After paint; cleanup on re-run and unmount; stale closures"
+},
+{
+"id": 84,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "What triggers a re-render? How do you stop wasted ones?",
+"a": "State, parent render, context change; `React.memo`, `useMemo`, `useCallback`, splitting context; React Compiler automates much of this"
+},
+{
+"id": 85,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Explain reconciliation and the virtual DOM",
+"a": "Diffing by type and key, Fiber, batching"
+},
+{
+"id": 86,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Context vs Zustand vs Redux vs React Query",
+"a": "Server state vs client state; context re-renders all consumers"
+},
+{
+"id": 87,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "CSR vs SSR vs SSG vs ISR",
+"a": "When HTML is built; SEO, TTFB, freshness tradeoffs"
+},
+{
+"id": 88,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "React Server Components vs client components",
+"a": "Server-only code and data fetching, smaller bundles, `\"use client\"` boundary, no hooks in server components"
+},
+{
+"id": 89,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Next.js App Router: layouts, loading and error files, server actions, caching",
+"a": "Nested layouts, Suspense streaming, `revalidatePath`, fetch cache defaults"
+},
+{
+"id": 90,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "What changed in React 19 that you used in your migration?",
+"a": "Actions, `useActionState`, `useOptimistic`, `use`, ref as a prop, root API changes; your migration steps"
+},
+{
+"id": 91,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "What are micro-frontends? When are they worth it?",
+"a": "Independent teams and deploys vs complexity, shared deps, inconsistent UX, bundle duplication"
+},
+{
+"id": 92,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "How does Webpack Module Federation work? How do you share React as a singleton?",
+"a": "Host and remotes, `remoteEntry.js`, `shared` with `singleton: true` and `requiredVersion`, runtime loading, version mismatch failures"
+},
+{
+"id": 93,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Communicating between micro-frontends",
+"a": "Custom events, shared store, URL state, props from the shell; avoid tight coupling"
+},
+{
+"id": 94,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "A page is slow. How do you diagnose and fix it?",
+"a": "Core Web Vitals (LCP, INP, CLS), React Profiler, bundle analyzer, code splitting, virtualization for big tables, image optimization"
+},
+{
+"id": 95,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Render a table with 50,000 rows",
+"a": "Server pagination (as you did), or virtualization with windowing, memoized rows"
+},
+{
+"id": 96,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Design the frontend for a real-time dashboard",
+"a": "WebSocket or SSE, normalized state, optimistic updates, reconnect and backoff"
+},
+{
+"id": 97,
+"area": "React, Next.js and frontend architecture",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "How do you handle auth tokens in a micro-frontend shell?",
+"a": "Shell owns auth, shares token via context or an SDK, silent refresh, retries on 401 (your Auth0 work)"
+},
+{
+"id": 98,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Vertical vs horizontal scaling",
+"a": "Limits, cost, statelessness needed to scale out"
+},
+{
+"id": 99,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "What does a load balancer do?",
+"a": "L4 vs L7, round robin, least connections, health checks, sticky sessions"
+},
+{
+"id": 100,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "What is a CDN?",
+"a": "Edge caching of static assets, cache headers, invalidation"
+},
+{
+"id": 101,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "Monolith vs microservices",
+"a": "Team size, deploy independence, network cost, data ownership"
+},
+{
+"id": 102,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "CAP theorem in plain words",
+"a": "During a network partition, choose consistency or availability; PACELC adds latency"
+},
+{
+"id": 103,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Message queue vs pub/sub vs event stream (SQS, SNS, Kafka)",
+"a": "Point-to-point vs fan-out vs replayable log, ordering, consumer groups"
+},
+{
+"id": 104,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "At-least-once vs exactly-once delivery",
+"a": "Duplicates are normal; make consumers idempotent"
+},
+{
+"id": 105,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Strong vs eventual consistency, with an example",
+"a": "Bank balance vs like counts; read-your-writes"
+},
+{
+"id": 106,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "AWS Lambda vs EC2 vs containers",
+"a": "Cold starts, 15-minute limit, cost at steady load, ops effort"
+},
+{
+"id": 107,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Docker: image vs container, layers, multi-stage builds",
+"a": "Smaller images, caching layer order, one process per container"
+},
+{
+"id": 108,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "IAM basics: roles vs users, least privilege",
+"a": "Roles for services, no long-lived keys"
+},
+{
+"id": 109,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Design a URL shortener",
+"a": "Base62 ids, KV store, cache hot links, 301 vs 302, analytics async, estimates"
+},
+{
+"id": 110,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Design a notification system (email, SMS, push)",
+"a": "Queue per channel, templates, user preferences, retries, rate limits, dedup"
+},
+{
+"id": 111,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Design a webhook delivery platform (like Stripe's)",
+"a": "Outbox pattern, retries with backoff, signing, per-customer queues, DLQ, delivery logs"
+},
+{
+"id": 112,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Design a rate limiter as a distributed service",
+"a": "Redis central counter vs local token buckets, race conditions, Lua scripts"
+},
+{
+"id": 113,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Design a chat or DM system at 1M messages a day",
+"a": "WebSockets, fan-out, message store partitioned by conversation, ordering, presence (tie to Zorcha)"
+},
+{
+"id": 114,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Saga pattern and the outbox pattern",
+"a": "Distributed transactions without 2PC, compensating actions, reliable event publishing"
+},
+{
+"id": 115,
+"area": "System design, distributed systems and cloud",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "How do you debug a production latency spike?",
+"a": "Metrics first, traces, recent deploys, DB slow log, dependency latency, rollback"
+},
+{
+"id": 116,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "What is a token? Why does the context window matter?",
+"a": "Subword pieces, roughly 4 characters of English, cost and latency scale with tokens, truncation"
+},
+{
+"id": 117,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Temperature and top-p",
+"a": "Randomness of sampling; low for extraction, higher for brainstorming"
+},
+{
+"id": 118,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "What is an embedding?",
+"a": "A vector capturing meaning; similar text sits close together; cosine similarity"
+},
+{
+"id": 119,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "What is RAG and why use it?",
+"a": "Retrieve relevant chunks, put them in the prompt; fresh and private data, citations, fewer hallucinations, cheaper than fine-tuning"
+},
+{
+"id": 120,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "System prompt vs user prompt; few-shot prompting",
+"a": "Role and rules vs task; examples steer format"
+},
+{
+"id": 121,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "What is a hallucination and how do you reduce it?",
+"a": "Confident wrong output; grounding, citations, \"say I don't know\", lower temperature, verification step"
+},
+{
+"id": 122,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Walk through a RAG pipeline end to end",
+"a": "Load, clean, chunk, embed, store with metadata; query embed, retrieve top-k, rerank, prompt with context, generate, cite"
+},
+{
+"id": 123,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "How do you choose chunk size and overlap?",
+"a": "Too small loses context, too large dilutes; 300 to 800 tokens as a start; split on structure (headings); test with evals"
+},
+{
+"id": 124,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "What is a vector database? pgvector vs Pinecone vs Qdrant",
+"a": "ANN search, HNSW vs IVF, metadata filters; pgvector keeps it in Postgres you already run"
+},
+{
+"id": 125,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Hybrid search and reranking",
+"a": "BM25 keywords plus vectors, merge with reciprocal rank fusion, cross-encoder reranker on top 20 to 50"
+},
+{
+"id": 126,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Structured outputs and tool (function) calling",
+"a": "JSON schema, Pydantic validation, the model picks a tool and args, your code runs it and returns the result"
+},
+{
+"id": 127,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "What is an AI agent? How is it different from a chain?",
+"a": "LLM in a loop choosing tools until done vs a fixed sequence; agents for open-ended tasks, chains when steps are known"
+},
+{
+"id": 128,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "LangChain vs LangGraph",
+"a": "Components and chains vs a stateful graph with nodes, edges, cycles, checkpoints, human-in-the-loop"
+},
+{
+"id": 129,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "What is MCP (Model Context Protocol)?",
+"a": "Open standard to expose tools and data to LLM apps through servers; one integration works across clients"
+},
+{
+"id": 130,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Prompt engineering techniques you trust",
+"a": "Clear instructions, examples, delimiters, chain-of-thought for reasoning, output schema, prompt versioning"
+},
+{
+"id": 131,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "How do you evaluate a RAG system?",
+"a": "Retrieval: recall@k, MRR; generation: faithfulness, answer relevance; golden question set; LLM-as-judge with spot checks; run on every change"
+},
+{
+"id": 132,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Your RAG bot gives wrong answers. Debug it.",
+"a": "Check retrieval first (was the right chunk retrieved?), then chunking, embedding model, filters, then prompt and model"
+},
+{
+"id": 133,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Reduce LLM cost and latency in production",
+"a": "Smaller model for easy steps, prompt caching, semantic caching, streaming, shorter context, batching, routing"
+},
+{
+"id": 134,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Prompt injection: what is it and how do you defend?",
+"a": "Untrusted text giving instructions; separate data from instructions, least-privilege tools, confirm risky actions, output filtering"
+},
+{
+"id": 135,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Fine-tuning vs RAG vs prompting",
+"a": "Knowledge vs behavior; fine-tune for format or style; RAG for facts that change; LoRA keeps it cheap"
+},
+{
+"id": 136,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Design an agent that researches a lead and drafts outreach",
+"a": "Tools (search, CRM read, enrichment), LangGraph state, step limits, human approval before send, logging every step"
+},
+{
+"id": 137,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Memory in agents: short-term vs long-term",
+"a": "Conversation state, summarization, vector memory, checkpointers in LangGraph"
+},
+{
+"id": 138,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Observability for LLM apps",
+"a": "Trace every call (LangSmith, Langfuse), token and latency metrics, user feedback, prompt versions"
+},
+{
+"id": 139,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Multi-agent systems: when are they worth it?",
+"a": "Separation of concerns vs more cost and failure points; start with one agent plus tools"
+},
+{
+"id": 140,
+"area": "AI and LLM engineering",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Design an AI support assistant for 10,000 customers (AI system design)",
+"a": "Ingestion pipeline, retrieval, guardrails, escalation to humans, eval set, cost per conversation, feedback loop"
+},
+{
+"id": 141,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Supervised vs unsupervised vs reinforcement learning",
+"a": "Labeled data vs patterns vs reward; one example each"
+},
+{
+"id": 142,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Classification vs regression",
+"a": "Category vs number; spam vs price"
+},
+{
+"id": 143,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Overfitting and underfitting; how to fix each",
+"a": "Train vs validation gap; regularization, more data, simpler model, early stopping"
+},
+{
+"id": 144,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "Train, validation and test split",
+"a": "Tune on validation, report on test once, data leakage"
+},
+{
+"id": 145,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Precision, recall, F1: which matters for fraud vs spam?",
+"a": "False positives vs false negatives cost; imbalanced data"
+},
+{
+"id": 146,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Bias-variance tradeoff",
+"a": "Simple models miss patterns, complex ones chase noise"
+},
+{
+"id": 147,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "How does gradient descent work?",
+"a": "Loss, gradient, learning rate, mini-batches"
+},
+{
+"id": 148,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "What is a neural network and backpropagation, intuitively?",
+"a": "Layers of weighted sums plus nonlinearities; errors flow back to adjust weights"
+},
+{
+"id": 149,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "What is attention and why did transformers win?",
+"a": "Each token weighs every other token; parallel training; long-range context"
+},
+{
+"id": 150,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Anomaly detection approaches",
+"a": "Z-score, IQR, isolation forest, autoencoders (tie to your hackathon project)"
+},
+{
+"id": 151,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Encoder vs decoder vs encoder-decoder models",
+"a": "BERT for embeddings and classification, GPT-style for generation, T5 for translation"
+},
+{
+"id": 152,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "How are LLMs trained? Pretraining, fine-tuning, RLHF",
+"a": "Next-token prediction on huge text, instruction tuning, preference tuning"
+},
+{
+"id": 153,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Cross-validation and class imbalance",
+"a": "k-fold; resampling, class weights, choosing the right metric"
+},
+{
+"id": 154,
+"area": "Machine learning and deep learning basics",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "How would you detect model drift in production?",
+"a": "Input distribution monitoring, performance on labeled samples, alerts, retraining"
+},
+{
+"id": 155,
+"area": "GTM engineering",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "What does a GTM Engineer do?",
+"a": "Builds the systems that help sales, marketing and success teams: data pipelines, enrichment, routing, automation, internal tools, AI workflows"
+},
+{
+"id": 156,
+"area": "GTM engineering",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Explain the CRM data model",
+"a": "Leads, contacts, accounts (companies), deals or opportunities, pipelines and stages, activities; how they relate"
+},
+{
+"id": 157,
+"area": "GTM engineering",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "MQL vs SQL; lifecycle stages",
+"a": "Marketing-qualified vs sales-qualified, handoff rules"
+},
+{
+"id": 158,
+"area": "GTM engineering",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "What tools are in a typical GTM stack?",
+"a": "CRM (HubSpot, Salesforce), enrichment (Clay, Apollo, Clearbit), automation (n8n, Zapier, Make), sequencing (Outreach, Salesloft), product analytics (Segment)"
+},
+{
+"id": 159,
+"area": "GTM engineering",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "How do you integrate with the HubSpot or Salesforce API?",
+"a": "OAuth app, scopes, token refresh, rate limits, batch endpoints, webhooks for changes, search vs list endpoints"
+},
+{
+"id": 160,
+"area": "GTM engineering",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Lead routing: design round-robin assignment with territories",
+"a": "Rules engine, fallback owners, fairness, capacity, audit log"
+},
+{
+"id": 161,
+"area": "GTM engineering",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "How do you deduplicate leads and accounts?",
+"a": "Normalize domains and emails, fuzzy matching on names, merge rules, a golden record"
+},
+{
+"id": 162,
+"area": "GTM engineering",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Build a lead scoring model",
+"a": "Fit (firmographics) plus intent (behavior) points, or an ML model on closed-won history; review with sales"
+},
+{
+"id": 163,
+"area": "GTM engineering",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "When would you use n8n or Zapier vs custom code?",
+"a": "Speed and non-engineer ownership vs scale, testing, version control, cost per task"
+},
+{
+"id": 164,
+"area": "GTM engineering",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Sync CRM data to a warehouse and back (reverse ETL)",
+"a": "Incremental sync with `updated_at` cursors, upserts, conflict rules, tools like Hightouch or Census"
+},
+{
+"id": 165,
+"area": "GTM engineering",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Design an AI pipeline: a new signup lands, enrich it, score it, write a personalized first email, push to CRM, alert the rep in Slack",
+"a": "Webhook in, queue, enrichment APIs, LLM with structured output, human approval, CRM upsert, idempotency, cost per lead"
+},
+{
+"id": 166,
+"area": "GTM engineering",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Sales says leads in the CRM are wrong or missing. Debug it.",
+"a": "Trace one record end to end, check webhook delivery logs, API errors, rate limits, field mapping, dedup merges"
+},
+{
+"id": 167,
+"area": "GTM engineering",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Keep a 2-way sync between CRM and your product DB without loops",
+"a": "Source-of-truth per field, change origin tags, timestamps, idempotent writes"
+},
+{
+"id": 168,
+"area": "GTM engineering",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "How would you measure the impact of a GTM automation?",
+"a": "Time saved per rep, speed to lead, conversion rate, pipeline created, A/B or before-after with caveats"
+},
+{
+"id": 169,
+"area": "GTM engineering",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Where does AI help GTM teams and where does it hurt?",
+"a": "Research, enrichment, summarizing calls, drafting; risks: wrong facts in outreach, spam, brand damage, privacy"
+},
+{
+"id": 170,
+"area": "GTM engineering",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Handling PII and compliance in GTM data",
+"a": "Consent, GDPR and India's DPDP Act, data minimization, access control, deletion requests"
+},
+{
+"id": 171,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "What is a Forward Deployed Engineer?",
+"a": "An engineer embedded with customers who builds and deploys solutions on the company's platform; part engineer, part consultant"
+},
+{
+"id": 172,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Why FDE instead of a pure engineering role?",
+"a": "Enjoy customer impact and variety; give your Process Discovery PoC story"
+},
+{
+"id": 173,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "How do you explain a technical concept to a non-technical stakeholder?",
+"a": "Analogy, focus on outcome, check understanding, avoid jargon"
+},
+{
+"id": 174,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "A customer says \"we want AI for our support team\". What do you ask first?",
+"a": "Current process, volumes, pain points, success metric, data available, constraints (security, budget, timeline), who decides"
+},
+{
+"id": 175,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "How do you scope a 2-week pilot?",
+"a": "One narrow use case, clear success metric, data access agreed on day 1, demo by day 5, decision meeting booked"
+},
+{
+"id": 176,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Customer data arrives as messy CSVs and a legacy SOAP API. Plan the integration.",
+"a": "Profile the data, mapping doc, validation and reject logs, adapters, incremental loads, show early results"
+},
+{
+"id": 177,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Tell me about a time you built something fast and then had to harden it",
+"a": "PoC to production at Verint: what you rewrote, tests, performance, security fixes"
+},
+{
+"id": 178,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "The demo breaks in front of the customer's VP. What do you do?",
+"a": "Stay calm, explain plainly, show a fallback, own the follow-up with a time-bound fix, run a postmortem"
+},
+{
+"id": 179,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "The customer asks for a feature that doesn't fit the product. How do you handle it?",
+"a": "Understand the underlying need, propose a workaround on the platform, log it for product with evidence, don't build a one-off fork"
+},
+{
+"id": 180,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "Two customer stakeholders want opposite things",
+"a": "Align on the business goal, show tradeoffs with data, escalate to the sponsor, document the decision"
+},
+{
+"id": 181,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "Case: a logistics company wants to cut time spent answering \"where is my shipment\" emails. Design and deploy a solution in 4 weeks.",
+"a": "Discovery, email classifier plus lookup tool plus drafted reply, human review first, metrics, rollout plan, risks"
+},
+{
+"id": 182,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "How do you deploy securely into a customer's environment?",
+"a": "VPC or on-prem options, SSO, least privilege, audit logs, data residency, secrets management"
+},
+{
+"id": 183,
+"area": "Forward Deployed Engineer",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "How do you decide when a pilot has succeeded?",
+"a": "Agreed metric before start, baseline, qualitative feedback, path to paid rollout"
+},
+{
+"id": 184,
+"area": "Resume deep-dive questions",
+"sub": "Verint: Intelligent Process and Task Discovery",
+"level": "B",
+"star": false,
+"q": "What do Task Discovery and Process Discovery do, and who uses them?",
+"a": ""
+},
+{
+"id": 185,
+"area": "Resume deep-dive questions",
+"sub": "Verint: Intelligent Process and Task Discovery",
+"level": "B",
+"star": false,
+"q": "What was your exact role vs the team's?",
+"a": ""
+},
+{
+"id": 186,
+"area": "Resume deep-dive questions",
+"sub": "Verint: Intelligent Process and Task Discovery",
+"level": "I",
+"star": true,
+"q": "What changed between the mocked-data prototype and the production product?",
+"a": ""
+},
+{
+"id": 187,
+"area": "Resume deep-dive questions",
+"sub": "Verint: Intelligent Process and Task Discovery",
+"level": "I",
+"star": true,
+"q": "Why Mermaid over BPMN? How did you measure the 30% cost reduction?",
+"a": ""
+},
+{
+"id": 188,
+"area": "Resume deep-dive questions",
+"sub": "Verint: Intelligent Process and Task Discovery",
+"level": "I",
+"star": false,
+"q": "How did you render BPMN 2.0 diagrams, and what made them hard?",
+"a": ""
+},
+{
+"id": 189,
+"area": "Resume deep-dive questions",
+"sub": "Verint: Intelligent Process and Task Discovery",
+"level": "I",
+"star": false,
+"q": "How did the confirm, reject and flag workflows work? Where was the state stored?",
+"a": ""
+},
+{
+"id": 190,
+"area": "Resume deep-dive questions",
+"sub": "Verint: Intelligent Process and Task Discovery",
+"level": "A",
+"star": true,
+"q": "If diagrams were generated by a model, why is a text format like Mermaid cheaper and more reliable to generate?",
+"a": ""
+},
+{
+"id": 191,
+"area": "Resume deep-dive questions",
+"sub": "Verint: Intelligent Process and Task Discovery",
+"level": "A",
+"star": false,
+"q": "What would break if a process had 500 steps? How would you handle it?",
+"a": ""
+},
+{
+"id": 192,
+"area": "Resume deep-dive questions",
+"sub": "Verint: Intelligent Process and Task Discovery",
+"level": "A",
+"star": false,
+"q": "What did the PD Bot do, and what specifically won the Bravo Award?",
+"a": ""
+},
+{
+"id": 193,
+"area": "Resume deep-dive questions",
+"sub": "Verint: platform and widgets",
+"level": "B",
+"star": false,
+"q": "What is UI Shell and how do widgets plug into it?",
+"a": ""
+},
+{
+"id": 194,
+"area": "Resume deep-dive questions",
+"sub": "Verint: platform and widgets",
+"level": "I",
+"star": true,
+"q": "How does Module Federation work in your setup? How do you share React and design-system versions?",
+"a": ""
+},
+{
+"id": 195,
+"area": "Resume deep-dive questions",
+"sub": "Verint: platform and widgets",
+"level": "I",
+"star": true,
+"q": "How did you handle Auth0 tokens, expiry and retries in widgets?",
+"a": ""
+},
+{
+"id": 196,
+"area": "Resume deep-dive questions",
+"sub": "Verint: platform and widgets",
+"level": "I",
+"star": false,
+"q": "How did server-side filtering and pagination work across four tables?",
+"a": ""
+},
+{
+"id": 197,
+"area": "Resume deep-dive questions",
+"sub": "Verint: platform and widgets",
+"level": "I",
+"star": false,
+"q": "Walk through the WFE Search widget: saved searches, public vs private, recent results",
+"a": ""
+},
+{
+"id": 198,
+"area": "Resume deep-dive questions",
+"sub": "Verint: platform and widgets",
+"level": "A",
+"star": true,
+"q": "How did you migrate to React 19 without breaking other teams' widgets?",
+"a": ""
+},
+{
+"id": 199,
+"area": "Resume deep-dive questions",
+"sub": "Verint: platform and widgets",
+"level": "A",
+"star": false,
+"q": "What were the Black Duck findings and how did you fix them without breaking things?",
+"a": ""
+},
+{
+"id": 200,
+"area": "Resume deep-dive questions",
+"sub": "Verint: platform and widgets",
+"level": "A",
+"star": false,
+"q": "Explain the supervisor coverage feature: the visibility queries and validation rules",
+"a": ""
+},
+{
+"id": 201,
+"area": "Resume deep-dive questions",
+"sub": "Verint: platform and widgets",
+"level": "A",
+"star": false,
+"q": "Innovation Dashboard: schema, auth, admin permissions, deployment. What would you change?",
+"a": ""
+},
+{
+"id": 202,
+"area": "Resume deep-dive questions",
+"sub": "Verint: platform and widgets",
+"level": "A",
+"star": false,
+"q": "CX Anomaly Detector: data, method, how you'd productionize it",
+"a": ""
+},
+{
+"id": 203,
+"area": "Resume deep-dive questions",
+"sub": "Zorcha: webhook DM automation",
+"level": "B",
+"star": false,
+"q": "What did Zorcha's product do, and for whom?",
+"a": ""
+},
+{
+"id": 204,
+"area": "Resume deep-dive questions",
+"sub": "Zorcha: webhook DM automation",
+"level": "I",
+"star": true,
+"q": "Draw the architecture of the 1M+ messages a day pipeline",
+"a": ""
+},
+{
+"id": 205,
+"area": "Resume deep-dive questions",
+"sub": "Zorcha: webhook DM automation",
+"level": "I",
+"star": true,
+"q": "How did you handle webhook retries, duplicates and out-of-order events?",
+"a": ""
+},
+{
+"id": 206,
+"area": "Resume deep-dive questions",
+"sub": "Zorcha: webhook DM automation",
+"level": "I",
+"star": true,
+"q": "Why both PostgreSQL and MongoDB? What lived where?",
+"a": ""
+},
+{
+"id": 207,
+"area": "Resume deep-dive questions",
+"sub": "Zorcha: webhook DM automation",
+"level": "I",
+"star": false,
+"q": "Did you use Redis or a queue? For what?",
+"a": ""
+},
+{
+"id": 208,
+"area": "Resume deep-dive questions",
+"sub": "Zorcha: webhook DM automation",
+"level": "A",
+"star": true,
+"q": "What was the peak load, and where was the bottleneck? How did you find it?",
+"a": ""
+},
+{
+"id": 209,
+"area": "Resume deep-dive questions",
+"sub": "Zorcha: webhook DM automation",
+"level": "A",
+"star": false,
+"q": "How did you handle platform rate limits (for example Instagram's API)?",
+"a": ""
+},
+{
+"id": 210,
+"area": "Resume deep-dive questions",
+"sub": "Zorcha: webhook DM automation",
+"level": "A",
+"star": false,
+"q": "If traffic grew 10x tomorrow, what breaks first?",
+"a": ""
+},
+{
+"id": 211,
+"area": "Resume deep-dive questions",
+"sub": "Zorcha: webhook DM automation",
+"level": "A",
+"star": false,
+"q": "Why did you leave after 4 months? (Prepare a calm, positive answer)",
+"a": ""
+},
+{
+"id": 212,
+"area": "Resume deep-dive questions",
+"sub": "CredFlow and earlier",
+"level": "B",
+"star": false,
+"q": "What is KuberX?",
+"a": ""
+},
+{
+"id": 213,
+"area": "Resume deep-dive questions",
+"sub": "CredFlow and earlier",
+"level": "I",
+"star": true,
+"q": "What SEO changes drove the 40% traffic growth? How did you measure it?",
+"a": ""
+},
+{
+"id": 214,
+"area": "Resume deep-dive questions",
+"sub": "CredFlow and earlier",
+"level": "I",
+"star": true,
+"q": "Describe the lead-dump API: source, destination, schema, auth",
+"a": ""
+},
+{
+"id": 215,
+"area": "Resume deep-dive questions",
+"sub": "CredFlow and earlier",
+"level": "A",
+"star": false,
+"q": "Built from scratch on Node and Express: what would you do differently now?",
+"a": ""
+},
+{
+"id": 216,
+"area": "Resume deep-dive questions",
+"sub": "Across your CV",
+"level": "I",
+"star": true,
+"q": "You've had four roles in about two and a half years. Why the moves?",
+"a": ""
+},
+{
+"id": 217,
+"area": "Resume deep-dive questions",
+"sub": "Across your CV",
+"level": "I",
+"star": true,
+"q": "Your CV lists AI agents, RAG and MCP. What have you actually built with them?",
+"a": ""
+},
+{
+"id": 218,
+"area": "Resume deep-dive questions",
+"sub": "Across your CV",
+"level": "A",
+"star": true,
+"q": "Which project are you most proud of, and what was the hardest technical problem in it?",
+"a": ""
+},
+{
+"id": 219,
+"area": "Resume deep-dive questions",
+"sub": "Across your CV",
+"level": "A",
+"star": false,
+"q": "Your CV says Kubernetes and Apache Iceberg. How deep is that experience? (Only keep skills you can defend for 5 minutes)",
+"a": ""
+},
+{
+"id": 220,
+"area": "Behavioral questions",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Tell me about a project you're proud of",
+"a": "Story: 1"
+},
+{
+"id": 221,
+"area": "Behavioral questions",
+"sub": null,
+"level": "B",
+"star": true,
+"q": "Tell me about a time you learned something new quickly",
+"a": "5, or your AI projects"
+},
+{
+"id": 222,
+"area": "Behavioral questions",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "Describe a time you received tough feedback",
+"a": "Story: 7"
+},
+{
+"id": 223,
+"area": "Behavioral questions",
+"sub": null,
+"level": "B",
+"star": false,
+"q": "How do you prioritize when everything is urgent?",
+"a": "Story: 3"
+},
+{
+"id": 224,
+"area": "Behavioral questions",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Tell me about a conflict with a teammate or manager",
+"a": "Pick a real one; show you listened, used data, kept the relationship"
+},
+{
+"id": 225,
+"area": "Behavioral questions",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Tell me about a time you failed or made a mistake",
+"a": "A real bug or missed estimate; own it, fix, prevent repeat"
+},
+{
+"id": 226,
+"area": "Behavioral questions",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Describe a time you worked with ambiguous requirements",
+"a": "Story: 1"
+},
+{
+"id": 227,
+"area": "Behavioral questions",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Tell me about a time you disagreed with a technical decision",
+"a": "Story: 2"
+},
+{
+"id": 228,
+"area": "Behavioral questions",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "A time you went beyond your role",
+"a": "Story: 4"
+},
+{
+"id": 229,
+"area": "Behavioral questions",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "A time you had to influence without authority",
+"a": "Story: 6"
+},
+{
+"id": 230,
+"area": "Behavioral questions",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "The most technically difficult problem you've solved",
+"a": "Story: 3 or 2"
+},
+{
+"id": 231,
+"area": "Behavioral questions",
+"sub": null,
+"level": "A",
+"star": true,
+"q": "A time you had to make a tradeoff between speed and quality",
+"a": "Story: 1 or 3"
+},
+{
+"id": 232,
+"area": "Behavioral questions",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "A time you worked directly with a customer or business stakeholder",
+"a": "8 or 1 (vital for GTM and FDE)"
+},
+{
+"id": 233,
+"area": "Behavioral questions",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "A decision you made with incomplete data",
+"a": "Story: 3"
+},
+{
+"id": 234,
+"area": "Behavioral questions",
+"sub": null,
+"level": "A",
+"star": false,
+"q": "A time you mentored or helped someone grow",
+"a": "Prepare one, even if small"
+},
+{
+"id": 235,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Why are you looking to leave Verint?",
+"a": "Look forward, not back: you want to work closer to AI, customers or core backend systems. Never criticize Verint."
+},
+{
+"id": 236,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Why this company?",
+"a": "Name their product, a recent launch, and how your experience maps to it. Research for 20 minutes before every interview."
+},
+{
+"id": 237,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Why this role (AI, GTM, FDE, Backend or Full-Stack)?",
+"a": "One clear story per role from the Foundation Pack's role angles. Don't sound like you'd take anything."
+},
+{
+"id": 238,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "You've switched jobs often. Will you stay?",
+"a": "Each move had a reason (internship to full-time, startup experience, enterprise scale), and you're now looking for a long-term fit."
+},
+{
+"id": 239,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Where do you see yourself in 3 to 5 years?",
+"a": "Deep in one area (for example AI systems) with ownership of a product area; tie it to the role."
+},
+{
+"id": 240,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "What are your strengths?",
+"a": "Taking ideas to production, full-stack range, learning fast. One proof each."
+},
+{
+"id": 241,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "What is your weakness?",
+"a": "A real one you're working on, such as \"I go deep into implementation before aligning on scope, so I now write a one-page plan first.\""
+},
+{
+"id": 242,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "What are your salary expectations?",
+"a": "Research the band first (Glassdoor, AmbitionBox, Levels.fyi). Give a researched range, or ask for their band first. Mention current CTC only if required."
+},
+{
+"id": 243,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "What is your notice period?",
+"a": "State it plainly, and mention if a buyout is possible."
+},
+{
+"id": 244,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "How do you handle pressure or tight deadlines?",
+"a": "Prioritize, communicate early, cut scope not quality (story 3)"
+},
+{
+"id": 245,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "How do you work with product managers and designers?",
+"a": "Figma specs, design reviews, raising tradeoffs early (story 7)"
+},
+{
+"id": 246,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Are you open to relocation or in-office work?",
+"a": "Answer honestly; it's a filter question."
+},
+{
+"id": 247,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": false,
+"q": "Do you have other offers?",
+"a": "Be honest and brief; it can speed things up."
+},
+{
+"id": 248,
+"area": "Managerial and HR questions",
+"sub": null,
+"level": "I",
+"star": true,
+"q": "Do you have any questions for us?",
+"a": "Always ask 2 or 3: what success looks like in 90 days, the biggest technical challenge this year, how the team ships and reviews code."
+}
+]
