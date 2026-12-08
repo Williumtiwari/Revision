@@ -6,6 +6,7 @@ import { useState } from "react";
 import { DAY_TASKS, DAYS, PROBLEMS } from "@/lib/data";
 import questions from "@/lib/questions.json";
 import { addDays, dayIndexFor, emptyDay, fmtDate, isWeekend, setState, uid, updateDay, useStore, type ProblemStatus } from "@/lib/store";
+import { EXPLANATIONS, searchUrl } from "@/lib/explanations";
 import FocusTimer from "@/components/FocusTimer";
 import { LevelTag, Md } from "@/components/ui";
 
@@ -44,6 +45,23 @@ export default function DayPage() {
 
       <div className="g2">
         <div className="stack">
+          {EXPLANATIONS[i] && (
+            <section className="card">
+              <h3>Today&apos;s topics explained</h3>
+              <p style={{ margin: "0 0 10px" }}>{EXPLANATIONS[i].summary}</p>
+              <ul style={{ margin: "0 0 12px", paddingLeft: 20, display: "grid", gap: 6 }}>
+                {EXPLANATIONS[i].points.map((p) => <li key={p}>{p}</li>)}
+              </ul>
+              <h3 style={{ fontSize: 14 }}>Resources</h3>
+              <ul style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 6 }}>
+                {EXPLANATIONS[i].links.map((l) => (
+                  <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer">{l.title} ↗</a> <span className="tag">{l.kind}</span></li>
+                ))}
+                <li><a href={searchUrl(d.focus.split(".")[0])} target="_blank" rel="noopener noreferrer">Google: today&apos;s focus ↗</a> <span className="tag">search</span></li>
+              </ul>
+            </section>
+          )}
+
           <section className="card">
             <h3>Checklist</h3>
             {DAY_TASKS.map((t, k) => (
@@ -77,7 +95,7 @@ export default function DayPage() {
 
           <section className="card">
             <div className="row between"><h3 style={{ margin: 0 }}>Warm-up questions</h3><Link className="btn sm" href={`/quiz?day=${i + 1}`}>Flashcards for this day →</Link></div>
-            <p className="mut small" style={{ marginTop: 6 }}>Answer each out loud in under 2 minutes before you check the bank.</p>
+            <p className="mut small" style={{ marginTop: 6 }}>Answer each out loud in under 2 minutes, then check with the resources above.</p>
             <ol style={{ margin: 0, paddingLeft: 20, display: "grid", gap: 8 }}>
               {warmups.map((q) => (
                 <li key={q.id}><LevelTag level={q.level} /> <Md text={q.q} /></li>

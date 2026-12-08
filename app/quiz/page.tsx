@@ -1,5 +1,6 @@
 "use client";
 
+import { searchUrl, videoUrl } from "@/lib/explanations";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { DAYS, STORIES } from "@/lib/data";
@@ -17,13 +18,6 @@ function shuffle<T>(a: T[]) {
     [b[i], b[j]] = [b[j], b[i]];
   }
   return b;
-}
-
-function answerText(q: Q) {
-  const m = q.a.match(/^Story: (.+)$/);
-  if (!m) return q.a;
-  const nums = m[1].match(/\d/g) ?? [];
-  return `Use story ${m[1]}: ${nums.map((n) => STORIES[+n - 1]).filter(Boolean).join(" / ")}`;
 }
 
 function Quiz() {
@@ -103,11 +97,14 @@ function Quiz() {
           <div className="q"><Md text={cur.q} /></div>
           {shown ? (
             <div className="a">
-              <div className="f-label">A strong answer covers</div>
-              {cur.a ? <Md text={answerText(cur)} /> : <span className="mut">Prepare 3 layers: what you did, how it worked, what you&apos;d change.</span>}
+              <div className="f-label">Check your answer against a source</div>
+              <div className="row" style={{ flexWrap: "wrap" }}>
+                <a className="btn sm" href={searchUrl(cur.q, cur.area)} target="_blank" rel="noopener noreferrer">Google this question ↗</a>
+                <a className="btn sm ghost" href={videoUrl(cur.q)} target="_blank" rel="noopener noreferrer">Find a video ↗</a>
+              </div>
             </div>
           ) : (
-            <button className="btn pri" style={{ alignSelf: "flex-start" }} onClick={() => setShown(true)}>Reveal answer <span className="kbd" style={{ color: "#dbe3ff" }}>Space</span></button>
+            <button className="btn pri" style={{ alignSelf: "flex-start" }} onClick={() => setShown(true)}>Show links <span className="kbd" style={{ color: "#dbe3ff" }}>Space</span></button>
           )}
         </article>
         {shown && (
@@ -118,7 +115,7 @@ function Quiz() {
             <button className="btn ghost sm" onClick={() => setState((x) => ({ ...x, weak: [...x.weak, { id: uid(), text: cur.q.replace(/`/g, ""), due: addDays(today, 3), done: false, created: today }] }))}>+ Weak spot</button>
           </div>
         )}
-        <p className="mut small" style={{ textAlign: "center" }}>Answer out loud first. Missed cards come back today; good ones in 1 to 14 days.</p>
+        <p className="mut small" style={{ textAlign: "center" }}>Answer out loud first, then check it against the links. Missed cards come back today; good ones in 1 to 14 days.</p>
       </div>
     );
   }

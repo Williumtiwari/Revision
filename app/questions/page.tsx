@@ -1,5 +1,6 @@
 "use client";
 
+import { searchUrl, videoUrl } from "@/lib/explanations";
 import { useMemo, useState } from "react";
 import questions from "@/lib/questions.json";
 import { useStore } from "@/lib/store";
@@ -17,7 +18,7 @@ export default function QuestionBank() {
 
   const rows = useMemo(() => {
     const t = q.trim().toLowerCase();
-    return questions.filter((x) => (!area || x.area === area) && (!level || x.level === level) && (!t || x.q.toLowerCase().includes(t) || x.a.toLowerCase().includes(t)));
+    return questions.filter((x) => (!area || x.area === area) && (!level || x.level === level) && (!t || x.q.toLowerCase().includes(t)));
   }, [q, area, level]);
 
   return (
@@ -43,7 +44,7 @@ export default function QuestionBank() {
                 <span style={{ flex: 1 }}>{x.star && <b style={{ color: "var(--co2)" }}>★ </b>}<Md text={x.q} /></span>
                 <span className="mut small" style={{ whiteSpace: "nowrap" }}>{c ? `Box ${c.box}` : ""}</span>
               </button>
-              {isOpen && <div className="small" style={{ margin: "8px 0 0 0", paddingLeft: 12, borderLeft: "3px solid var(--zone)" }}><span className="mut">{x.area}{x.sub ? ` · ${x.sub}` : ""} — </span>{x.a ? <Md text={x.a} /> : "Prepare what you did, how it worked, and what you'd change."}</div>}
+              {isOpen && <div className="small" style={{ margin: "8px 0 0 0", paddingLeft: 12, borderLeft: "3px solid var(--zone)" }}><span className="mut">{x.area}{x.sub ? ` · ${x.sub}` : ""} — </span><><a href={searchUrl(x.q, x.area)} target="_blank" rel="noopener noreferrer">Google this ↗</a> · <a href={videoUrl(x.q)} target="_blank" rel="noopener noreferrer">Video ↗</a></></div>}
             </div>
           );
         })}

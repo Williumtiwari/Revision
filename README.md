@@ -7,7 +7,7 @@ A Next.js app for a 30-day interview sprint across Backend, Full-Stack, AI, GTM 
 - **Dashboard**: today's plan, progress stats, a 30-day grid, hours-per-day chart, topic progress by area, and a "needs attention" list.
 - **Day plan** (`/day/1` to `/day/30`, `/today`): checklist, focus timer that logs hours, confidence rating, notes, that day's LeetCode problems and warm-up questions.
 - **Flashcards** (`/quiz`): spaced repetition (Leitner boxes) over 248 interview questions. Filter by area, level and frequently-asked. Keyboard: Space reveals, 1 / 2 / 3 grade.
-- **Question bank** (`/questions`): search and browse every question with its answer key points.
+- **Question bank** (`/questions`): search and browse every question, each with Google and video links instead of model answers.
 - **DSA** (`/dsa`): 53 LeetCode problems by pattern and day, with solved / needed-help status and a redo list.
 - **Topics** (`/topics`): 70 topics with P0 to P2 priority and role filters.
 - **Intro practice** (`/intro`): 30-second, 90-second and 3-minute intros with a timer, hide-text mode, role-specific closing lines and a run log.
